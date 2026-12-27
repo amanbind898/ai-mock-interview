@@ -21,17 +21,17 @@ function Dashboard() {
   const [isNewInterviewModalOpen, setIsNewInterviewModalOpen] = useState(false);
   const [statsCards, setStatsCards] = useState([
     {
-      icon: <ListChecks size={32} className="text-indigo-600" />,
+      icon: <ListChecks size={32} className="text-indigo-600 dark:text-indigo-300" />,
       title: "Total Interviews",
       value: "0"
     },
     {
-      icon: <Trophy size={32} className="text-green-600" />,
+      icon: <Trophy size={32} className="text-green-600 dark:text-green-300" />,
       title: "Best Score",
       value: "N/A"
     },
     {
-      icon: <TrendingUp size={32} className="text-blue-600" />,
+      icon: <TrendingUp size={32} className="text-blue-600 dark:text-blue-300" />,
       title: "Improvement Rate",
       value: "0%"
     }
@@ -122,16 +122,16 @@ function Dashboard() {
       {/* User Greeting */}
       <div className="flex flex-col sm:flex-row justify-between items-center mb-8 space-y-4 sm:space-y-0">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 flex items-center gap-3">
-            <Bot className="text-indigo-600" size={32} />
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-3">
+            <Bot className="text-indigo-600 dark:text-indigo-300" size={32} />
             Dashboard
           </h2>
-          <h3 className="text-lg sm:text-xl text-gray-600 mt-2">
+          <h3 className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mt-2">
             Welcome, {user?.firstName || 'Interviewer'}
           </h3>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-gray-500 text-sm sm:text-base">
+          <span className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">
             {user?.primaryEmailAddress?.emailAddress || 'Not logged in'}
           </span>
         </div>
@@ -142,22 +142,22 @@ function Dashboard() {
         {statsCards.map((card) => (
           <div 
             key={card.title}
-            className="bg-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center"
+            className="bg-white dark:bg-gray-900 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center"
           >
             {card.icon}
             <div className="ml-4">
-              <p className="text-xs sm:text-sm text-gray-500">{card.title}</p>
-              <p className="text-xl sm:text-2xl font-bold text-gray-800">{card.value}</p>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{card.title}</p>
+              <p className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Interview Section */}
-      <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+      <div className="bg-gray-50 dark:bg-gray-800 p-4 sm:p-6 rounded-lg">
         <div className="flex flex-col sm:flex-row items-center justify-between mb-6 space-y-4 sm:space-y-0">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 flex items-center gap-3">
-            <Zap size={24} className="text-yellow-500" />
+          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-3">
+            <Zap size={24} className="text-yellow-500 dark:text-yellow-300" />
             Create AI Mock Interview
           </h2>
           <button 
@@ -180,7 +180,7 @@ function Dashboard() {
 
      {/* Interview History */}
      <div className="mt-8">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">
           Interview History
         </h2>
         <InterviewList interviews={interviewData} />

@@ -44,14 +44,14 @@ const InterviewItemCard = ({ interview }) => {
         className="absolute top-2 right-2 flex items-center justify-center"
         onClick={() => setIsDialogOpen(true)}
       >
-        <Trash className="text-red-600" />
+        <Trash className="text-red-600 dark:text-red-300" />
       </Button>
 
       {/* Card Content */}
       <div>
         <h2 className="font-bold text-primary">{interview?.jobPosition}</h2>
-        <h2 className="text-sm text-gray-500">Experience: {interview?.jobExperience} Year(s)</h2>
-        <h2 className="text-sm text-gray-500">Created At: {interview?.createdAt}</h2>
+        <h2 className="text-sm text-gray-500 dark:text-gray-400">Experience: {interview?.jobExperience} Year(s)</h2>
+        <h2 className="text-sm text-gray-500 dark:text-gray-400">Created At: {interview?.createdAt}</h2>
       </div>
 
       <div className="flex justify-between gap-5 mt-2">
@@ -66,7 +66,7 @@ const InterviewItemCard = ({ interview }) => {
       {/* Confirmation Dialog */}
       {isDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+          <div className="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
             <h3 className="text-lg font-bold mb-4">Confirm Deletion</h3>
             <p className="mb-4">Are you sure you want to delete this interview?</p>
             <div className="flex justify-end gap-3">

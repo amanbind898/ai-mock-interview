@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import { ClerkProvider } from '@clerk/nextjs';
+import Providers from "./providers";
 import { Toaster } from "@/components/ui/sonner";
 import Footer from "./dashboard/_components/Footer";
 import Header from "./dashboard/_components/Header";
@@ -85,22 +85,22 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider>
-      <html 
-        lang="en" 
-        className={`${geistSans.variable} ${geistMono.variable}`}
+    <html
+      lang="en" suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body
+        className={`
+          antialiased
+          min-h-screen
+          flex
+          flex-col
+          bg-background
+          text-gray-900 dark:text-gray-100
+          font-sans
+        `}
       >
-        <body 
-          className={`
-            antialiased 
-            min-h-screen 
-            flex 
-            flex-col 
-            bg-white 
-            text-gray-900 
-            font-sans
-          `}
-        >
+        <Providers>
           <a 
             href="#main-content" 
             className="
@@ -140,8 +140,8 @@ export default function RootLayout({ children }) {
           </main>
           
           <Footer />
-        </body>
-      </html>
-    </ClerkProvider>
+        </Providers>
+      </body>
+    </html>
   );
 }
