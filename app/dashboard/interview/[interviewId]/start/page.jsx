@@ -51,7 +51,7 @@ const StartInterview = ({ params }) => {
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
           <Loader2 className="mx-auto h-12 w-12 animate-spin" />
-          <p className="mt-4 text-gray-600">Loading interview details...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-300">Loading interview details...</p>
         </div>
       </div>
     );
@@ -60,7 +60,7 @@ const StartInterview = ({ params }) => {
   if (!mockInterviewQuestion || mockInterviewQuestion.length === 0) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <p className="text-red-500">No interview questions found.</p>
+        <p className="text-red-500 dark:text-red-300">No interview questions found.</p>
       </div>
     );
   }

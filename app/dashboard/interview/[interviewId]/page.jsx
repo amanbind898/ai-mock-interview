@@ -74,12 +74,12 @@ function Interview({ params }) {
               {interviewData.jobExperience}
             </h2>
           </div>
-          <div className="p-5 border rounded-lg border-yellow-300 bg-yellow-100">
-            <h2 className="flex gap-2 items-center text-yellow-500">
+          <div className="p-5 border rounded-lg border-yellow-300 dark:border-yellow-800 bg-yellow-100 dark:bg-yellow-950">
+            <h2 className="flex gap-2 items-center text-yellow-500 dark:text-yellow-300">
               <Lightbulb />
               <span>Information</span>
             </h2>
-            <h2 className="mt-3 text-yellow-500">
+            <h2 className="mt-3 text-yellow-500 dark:text-yellow-300">
               Enable Video Web Cam and Microphone to Start your AI Generated Mock Interview. 
               It has 5 questions which you can answer and will provide a report based on your answers. 
               NOTE: We never record your video. Web cam access can be disabled at any time.

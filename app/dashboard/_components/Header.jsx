@@ -3,7 +3,26 @@ import { SignInButton, UserButton, SignedOut, SignedIn } from "@clerk/nextjs";
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Bot } from "lucide-react";
+import { Menu, X, Bot, Moon, Sun } from "lucide-react";
+
+import { useTheme } from "next-themes";
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  return (
+    <button
+      type="button"
+      className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-muted focus-visible:ring-2 focus-visible:ring-indigo-500"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <Moon className="size-5 dark:hidden" aria-hidden="true" />
+      <Sun className="hidden size-5 dark:block" aria-hidden="true" />
+      <span className="sr-only dark:hidden">Switch to dark mode</span>
+      <span className="sr-only hidden dark:block">Switch to light mode</span>
+    </button>
+  );
+}
 
 function Header() {
   const path = usePathname();
@@ -62,7 +81,7 @@ function Header() {
           fixed top-0 left-0 right-0 
           flex justify-between items-center 
           p-4 sm:p-5 
-          bg-white/90 backdrop-blur-md 
+          bg-white/90 dark:bg-gray-950/90 backdrop-blur-md
           shadow-md z-50 
           transition-all duration-300 ease-in-out
           ${isVisible ? "translate-y-0" : "-translate-y-full"}
@@ -75,13 +94,13 @@ function Header() {
           aria-label="MockMate AI Home"
           onClick={closeMobileMenu}
         >
-          <Bot className="text-indigo-600" size={28} />
-          <span className="text-xl sm:text-2xl font-bold text-indigo-600">MockMate AI</span>
+          <Bot className="text-indigo-600 dark:text-indigo-300" size={28} />
+          <span className="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-300">MockMate AI</span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav 
-          className="hidden md:flex gap-4 lg:gap-6"
+          className="hidden lg:flex gap-4 xl:gap-6"
           aria-label="Main Navigation"
         >
           {navItems.map((item) => (
@@ -95,11 +114,13 @@ function Header() {
           ))}
         </nav>
 
+        <ThemeToggle />
+
         {/* Mobile Menu Toggle */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <button
             onClick={toggleMobileMenu}
-            className="focus:outline-none text-gray-600 hover:text-indigo-600 transition-colors"
+            className="focus:outline-none text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
             aria-label={isMobileMenuOpen ? "Close Menu" : "Open Menu"}
             aria-expanded={isMobileMenuOpen}
           >
@@ -108,7 +129,7 @@ function Header() {
         </div>
 
         {/* Desktop Authentication */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <SignedOut>
             <SignInButton mode="modal">
               <button 
@@ -146,7 +167,7 @@ function Header() {
         <div 
           className="
             fixed inset-0 top-0 
-            bg-white z-40 md:hidden 
+            bg-white dark:bg-gray-900 z-40 lg:hidden
             overflow-hidden
             pt-16
           "
@@ -225,11 +246,11 @@ function NavItem({ path, href, label, mobile, onClick }) {
         focus:ring-indigo-500
         ${mobile
           ? "w-full text-lg py-3 text-center"
-          : "px-3 py-2 hover:bg-indigo-100 hover:text-indigo-600"
+          : "px-3 py-2 hover:bg-indigo-100 dark:hover:bg-indigo-950 hover:text-indigo-600 dark:hover:text-indigo-300"
         }
         ${path === href
-          ? "text-indigo-600 font-bold bg-indigo-100"
-          : "text-gray-700 hover:text-indigo-600"
+          ? "text-indigo-600 dark:text-indigo-300 font-bold bg-indigo-100 dark:bg-indigo-950"
+          : "text-gray-700 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-300"
         }
       `}
     >

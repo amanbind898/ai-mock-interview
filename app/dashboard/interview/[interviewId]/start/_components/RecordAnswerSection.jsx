@@ -161,8 +161,8 @@ const RecordAnswerSection = ({
             className="w-[200px] h-[200px] object-cover rounded-lg"
           />
         ) : (
-          <div className="w-[200px] h-[200px] flex justify-center items-center bg-gray-200 rounded-lg">
-            <p className="text-gray-500">Webcam Disabled</p>
+          <div className="w-[200px] h-[200px] flex justify-center items-center bg-gray-200 dark:bg-gray-700 rounded-lg">
+            <p className="text-gray-500 dark:text-gray-400">Webcam Disabled</p>
           </div>
         )}
         
@@ -190,7 +190,7 @@ const RecordAnswerSection = ({
         onClick={StartStopRecording}
       >
         {isRecording ? (
-          <h2 className="text-red-600 items-center animate-pulse flex gap-2">
+          <h2 className="text-red-600 dark:text-red-300 items-center animate-pulse flex gap-2">
             <StopCircle /> Stop Recording
           </h2>
         ) : (
@@ -201,7 +201,7 @@ const RecordAnswerSection = ({
       </Button>
 
       <textarea
-        className="w-full h-32 p-4 mt-4 border rounded-md text-gray-800"
+        className="w-full h-32 p-4 mt-4 border rounded-md text-gray-800 dark:text-gray-100"
         placeholder="Your answer will appear here..."
         value={userAnswer}
         onChange={(e) => setUserAnswer(e.target.value)}
